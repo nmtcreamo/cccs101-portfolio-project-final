@@ -1,0 +1,202 @@
+
+:root {
+    --color-primary: #0d7c86; /*0d7c86 or 590d88*/
+    --color-primary-hover: #0a646c;
+    --color-dark: #16283a;
+    --color-text: #16283a;
+    --color-muted: #52667a;
+    --color-border: #60a4df;
+    --color-surface: #ffffff;
+    --color-page: #f2f5f7;
+    --color-tint: #ddf0f1;
+    --color-subtle: #4a5e72;
+    --color-indigo: #4a4fa3;
+    --color-coral:#b4472f;
+    --color-coral-tint: #f8e6e0;
+    --color-footer-text:#b7c6d4;
+    --accent: var(--color-primary);
+    --radius: 8px;
+    --space:1.5rem;
+}
+/*section color themes: each section picks accent from the pallete*/
+.theme-teal,
+#computational-thinking{
+    --accent: var(--color-primary);
+    --accent-tint: var(--color-tint);
+}
+.theme-indigo,
+#domains,
+#sytems-cli{
+    --accent: var(--color-indigo);
+    --accent-tint: var(--color-page);
+}
+.theme-coral,
+#networking-security{
+    --accent:var(--color-coral);
+    --accent-tint: var(--color-coral-tint)
+}
+/*--------------------------------------------------------*/
+
+/*-------------------header & navigation------------------*/
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color:var(--color-page);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /*thinking that the flex direction should be row so that the options or the nav bar is on the right*/
+}
+.web-header{
+    display: flex; /*need to find a way for this to be on the side. but i still don't know ---- use flex*/
+    justify-content:space-between;/*should be space-between*/
+    align-items: center;
+    padding: 1.25rem 2rem;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+.logo a{
+    font-size: 1.25rem;
+    font-weight: 750;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+.nav-links{
+    display: flex;
+    list-style:none;
+    gap:0.25rem;
+}
+.nav-links a{
+    color: var(--color-muted);
+    text-decoration: none; /*this removes the underlines*/
+    font-weight: 500;
+    transition:color 0.2s ease;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+}
+
+.nav-links a:hover,
+.nav-links a:focus{
+    color: var(--color-primary-hover);
+    background-color: var(--color-page);
+}
+
+.nav-links a.active {
+    color: var(--color-primary-hover);
+    background-color: var(--color-tint);
+    font-weight: 600;
+} /*whatever website is open then*/
+/*-------------------------Footer-------------------------*/
+.site-footer {
+    background-color: var(--color-dark);
+    color: var(--color-footer-text);
+    text-align: center;
+    padding: 2rem var(--space);
+    font-size:0.875rem;
+    margin-top:auto
+}
+.site-footer p{
+    margin-top: 0.5rem;
+}
+
+/*--------------------------------------------------------*/
+
+.skip-link{
+    position: absolute;
+    top: -4rem;
+    left: 1rem;
+    z-index: 10;
+    padding: 0.5rem 1 rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: var(--varidous);
+    font-weight: 600;
+}
+.skip-link:focus {
+    top: 1rem;
+}
+
+
+.container{
+    flex: 1;
+    max-width: 1100px;
+    margin:0 auto;
+    padding:2.5rem var(--space);
+    width: 100%;
+}
+.hero-section{ 
+    margin-bottom: 3rem;
+    text-align:center;
+}/*hero section is typically used to center a header*/
+
+.subtitle {
+    font-size: 1.125rem;
+    color: var(--color-subtle);
+    margin: 0 auto 1rem;
+    max-width:44rem;
+    font-weight:500;
+}
+
+
+/*---card---*/
+.card-grid{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space);
+    justify-content: space-between
+}
+.card {
+    position: relative;
+    flex: 1 1 calc(33.33% - 1.5rem);
+    min-width: 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}/*flex value is temprary here */
+
+.card h3 {
+    font-size: 1.25rem;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+}
+
+.card p {
+    color: var(--color-muted);
+    margin-bottom:1.5rem;/*this controls the padding or spacing below the paragraph*/
+    font-size:0.95rem;
+}
+/*--btn--*/
+.btn {
+    display:inline-flex; /*should be inline block*/
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size:0.9rem;
+}
+/*----project group----*/
+.project-group{
+    margin-bottom:2.5rem
+}
+.section-title,
+.project-group > h2 {
+    font-size: 1.5rem;
+    color: var(--color-dark);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--accent);
+} /*border-bottom is responsible for the border line*/
+
+
+/* Project cards keep their content at the top (home page cards pin links to the bottom) */
+.project-group .card {
+    justify-content:flex-start;
+}
+
